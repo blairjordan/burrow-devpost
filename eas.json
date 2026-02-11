@@ -1,0 +1,107 @@
+{
+  "cli": {
+    "version": ">= 13.3.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "base": {
+      "node": "v20.18.1",
+      "yarn": "1.22.5",
+      "android": {
+        "ndk": "23.1.7779620",
+        "resourceClass": "large"
+      },
+      "ios": {
+        "cocoapods": "1.16.2",
+        "buildConfiguration": "Release",
+        "distribution": "store"
+      },
+      "autoIncrement": true
+    },
+    "dev": {
+      "environment": "production",
+      "extends": "base",
+      "developmentClient": false,
+      "distribution": "store",
+      "env": {
+        "EXPO_PUBLIC_ENV": "development",
+        "EXPO_PUBLIC_WEB_BASE_URL": "https://example.com"
+      },
+      "android": {
+        "buildType": "apk"
+      },
+      "ios": {
+        "image": "macos-sequoia-15.4-xcode-16.3"
+      },
+      "cache": {
+        "disabled": true
+      }
+    },
+    "sandbox": {
+      "extends": "base",
+      "environment": "production",
+      "distribution": "store",
+      "env": {
+        "EXPO_PUBLIC_ENV": "production",
+        "EXPO_PUBLIC_SUPABASE_URL": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_PROFILE_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_RECIPE_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_RECIPE_IMPORTS_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_CATEGORY_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_WEB_BASE_URL": "https://example.com",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "SET_IN_EAS_SECRETS"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "staging": {
+      "extends": "base",
+      "environment": "production",
+      "distribution": "store",
+      "env": {
+        "EXPO_PUBLIC_ENV": "production",
+        "EXPO_PUBLIC_SUPABASE_URL": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_PROFILE_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_RECIPE_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_RECIPE_IMPORTS_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_CATEGORY_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_WEB_BASE_URL": "https://example.com",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "SET_IN_EAS_SECRETS"
+      },
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "extends": "base",
+      "environment": "production",
+      "distribution": "store",
+      "env": {
+        "EXPO_PUBLIC_ENV": "production",
+        "EXPO_PUBLIC_SUPABASE_URL": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_SUPABASE_ANON_KEY": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_PROFILE_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_RECIPE_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_RECIPE_IMPORTS_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_CATEGORY_IMAGES_BUCKET": "SET_IN_EAS_SECRETS",
+        "EXPO_PUBLIC_WEB_BASE_URL": "https://example.com",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "SET_IN_EAS_SECRETS"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "production-apk": {
+      "extends": "production",
+      "environment": "production",
+      "distribution": "store",
+      "android": {
+        "buildType": "apk"
+      }
+    }
+  },
+  "submit": {}
+}
